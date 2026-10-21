@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">台股 AI 決策中心系統架構</title>
+  <desc id="desc">官方資料經過擷取、驗證、儲存、量化引擎與 FastAPI，供 React 介面與本機 AI 解釋使用。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08131d"/><stop offset="1" stop-color="#0d1f2c"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14334b"/><stop offset="1" stop-color="#0e283d"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity=".28"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#53a9ff"/></marker>
+    <style>
+      .title{font:700 34px 'Segoe UI','Microsoft JhengHei',sans-serif;fill:#f3f8fc}.sub{font:400 17px 'Segoe UI','Microsoft JhengHei',sans-serif;fill:#91a7b8}.box{fill:url(#blue);stroke:#31556f;stroke-width:1.5;rx:16;filter:url(#shadow)}.head{font:700 20px 'Segoe UI','Microsoft JhengHei',sans-serif;fill:#f0f7fc}.body{font:400 15px 'Segoe UI','Microsoft JhengHei',sans-serif;fill:#a8bdcc}.accent{fill:#64b5ff}.line{stroke:#53a9ff;stroke-width:2.2;fill:none;marker-end:url(#arrow)}.dash{stroke:#667c8c;stroke-width:1.6;stroke-dasharray:7 7;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="url(#bg)" rx="24"/>
+  <text x="70" y="72" class="title">台股 AI 決策中心</text>
+  <text x="70" y="105" class="sub">官方資料 → 可驗證量化引擎 → 本機決策工作台</text>
+
+  <rect x="70" y="165" width="250" height="180" class="box"/>
+  <circle cx="105" cy="205" r="9" class="accent"/><text x="128" y="213" class="head">官方資料源</text>
+  <text x="100" y="255" class="body">TWSE 行情／法人</text><text x="100" y="287" class="body">TPEx 行情／法人</text><text x="100" y="319" class="body">MOPS 月營收／重大訊息</text>
+
+  <rect x="405" y="165" width="250" height="180" class="box"/>
+  <circle cx="440" cy="205" r="9" class="accent"/><text x="463" y="213" class="head">資料管線</text>
+  <text x="435" y="255" class="body">輸入格式與日期驗證</text><text x="435" y="287" class="body">原始檔、checksum、可溯源性</text><text x="435" y="319" class="body">重試、幂等與狀態記錄</text>
+
+  <rect x="740" y="165" width="250" height="180" class="box"/>
+  <circle cx="775" cy="205" r="9" class="accent"/><text x="798" y="213" class="head">資料與狀態</text>
+  <text x="770" y="255" class="body">SQLite 交易／使用者狀態</text><text x="770" y="287" class="body">DuckDB 分析倉庫</text><text x="770" y="319" class="body">Parquet 市場分區資料</text>
+
+  <rect x="1075" y="165" width="250" height="180" class="box"/>
+  <circle cx="1110" cy="205" r="9" class="accent"/><text x="1133" y="213" class="head">量化決策引擎</text>
+  <text x="1105" y="255" class="body">趨勢／動能／流動性特徵</text><text x="1105" y="287" class="body">進場／停損／目標價</text><text x="1105" y="319" class="body">部位／集中度／壓力測試</text>
+
+  <path d="M320 255H395" class="line"/><path d="M655 255H730" class="line"/><path d="M990 255H1065" class="line"/>
+
+  <rect x="255" y="455" width="300" height="190" class="box"/>
+  <circle cx="290" cy="498" r="9" class="accent"/><text x="313" y="506" class="head">FastAPI 應用層</text>
+  <text x="285" y="550" class="body">Pydantic 契約與輸入驗證</text><text x="285" y="582" class="body">投資組合／回測／備份 API</text><text x="285" y="614" class="body">僅監聽 loopback 本機介面</text>
+
+  <rect x="650" y="455" width="300" height="190" class="box"/>
+  <circle cx="685" cy="498" r="9" class="accent"/><text x="708" y="506" class="head">React 決策工作台</text>
+  <text x="680" y="550" class="body">K 線／自選／持股／績效</text><text x="680" y="582" class="body">風險儀表板／情境預演</text><text x="680" y="614" class="body">Windows 原生安裝與排程</text>
+
+  <rect x="1045" y="455" width="280" height="190" class="box"/>
+  <circle cx="1080" cy="498" r="9" class="accent"/><text x="1103" y="506" class="head">本機 AI 解釋</text>
+  <text x="1075" y="550" class="body">Ollama／qwen3:8b</text><text x="1075" y="582" class="body">結構化 JSON schema</text><text x="1075" y="614" class="body">只能使用已驗證事實</text>
+
+  <path d="M1200 345V405H405V445" class="line"/><path d="M555 550H640" class="line"/><path d="M1045 550H960" class="dash"/>
+  <text x="70" y="714" class="sub">設計原則：量化結果可測試、AI 只負責解釋、個人資料留在本機、資料來源可追溯</text>
+</svg>
